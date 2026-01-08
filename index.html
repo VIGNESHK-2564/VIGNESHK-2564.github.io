@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vignesh Vijay Kamath - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: opacity 0.3s;
+        }
+
+        .contact-info a:hover {
+            opacity: 0.7;
+        }
+
+        nav {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 1rem;
+        }
+
+        nav li {
+            margin: 0 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: #2a5298;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            background: white;
+            margin: 2rem 0;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #1e3c72;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 400;
+        }
+
+        h3 {
+            color: #2a5298;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .profile-content {
+            text-align: justify;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .education-item, .project-item, .cert-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .education-item:last-child, .project-item:last-child, .cert-item:last-child {
+            border-bottom: none;
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+
+        .degree {
+            font-weight: 600;
+            color: #1e3c72;
+            font-size: 1.15rem;
+        }
+
+        .institution {
+            color: #666;
+            font-style: italic;
+        }
+
+        .date {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .skill-category {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 5px;
+            border-left: 4px solid #2a5298;
+        }
+
+        .skill-category h4 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-category ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .skill-category li {
+            padding: 0.3rem 0;
+            color: #555;
+        }
+
+        .skill-category li:before {
+            content: "▹ ";
+            color: #2a5298;
+            font-weight: bold;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .tech-tag {
+            background: #e8f0fe;
+            color: #1e3c72;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+
+        .leadership-item {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .leadership-item:before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            color: #2a5298;
+            font-size: 1.5rem;
+            top: -0.2rem;
+        }
+
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav li {
+                margin: 0.5rem 0;
+            }
+
+            .education-header {
+                flex-direction: column;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>VIGNESH KAMATH</h1>
+        <p>Electronics & Computer Science Engineering Student | Data Science Enthusiast</p>
+        <div class="contact-info">
+            <a href="mailto:kamathvignesh01@gmail.com">✉ kamathvignesh01@gmail.com</a>
+            <a href="tel:+919321741095">📞 +91 93217 41095</a>
+            <span>📍 Mumbai, Maharashtra</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="about">
+            <h2>Profile</h2>
+            <div class="profile-content">
+                <p>A motivated final-year B.Tech student in Electronics and Computer Science with a strong foundation in data science, AI, and software development through academic projects. Completed projects in finance automation, stock forecasting, and full-stack development, building analytical thinking and problem-solving skills. Keen to learn, adapt quickly, and contribute to meaningful, data-driven solutions in a growth-oriented tech environment.</p>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            <div class="education-item">
+                <div class="education-header">
+                    <div>
+                        <div class="degree">B.Tech Electronics and Computer Science (Major), Minor in Data Science</div>
+                        <div class="institution">Shah and Anchor Kutchhi Engineering College, Chembur</div>
+                        <div style="margin-top: 0.5rem;"><strong>CGPA: 9.2</strong></div>
+                    </div>
+                    <div class="date">Nov 2022 - Present</div>
+                </div>
+            </div>
+            <div class="education-item">
+                <div class="education-header">
+                    <div>
+                        <div class="degree">HSC</div>
+                        <div class="institution">S. K Somaiya Vinay Mandir Junior College, Vidyavihar</div>
+                        <div style="margin-top: 0.5rem;"><strong>60.17%</strong></div>
+                    </div>
+                    <div class="date">Mar 2022</div>
+                </div>
+            </div>
+            <div class="education-item">
+                <div class="education-header">
+                    <div>
+                        <div class="degree">SSC</div>
+                        <div class="institution">Smt. M.D. Bhatia English Medium High School, Ghatkopar</div>
+                        <div style="margin-top: 0.5rem;"><strong>86.80%</strong></div>
+                    </div>
+                    <div class="date">Mar 2020</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="profile-content">
+                <p><strong>General Skills:</strong> Leadership, Problem Solving, Crisis Management, Creative Thinking, Data Analysis, Strategic Planning, Negotiation, Adaptability, Basics of C++/Python, DBMS/SQL, Internet applications</p>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="project-item">
+                <h3>FinSmart: Smart Finance & Budgeting Advisor</h3>
+                <p>AI-powered platform automating expense categorization, budgeting, and investment recommendations using FastAPI, React, MongoDB, and ML.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">FastAPI</span>
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">MongoDB</span>
+                    <span class="tech-tag">ML</span>
+                </div>
+            </div>
+            <div class="project-item">
+                <h3>Stock Price Forecasting</h3>
+                <p>Built and compared models (Facebook Prophet, ARIMA, SARIMA) using RMSE, MAE, and MAPE.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">Prophet</span>
+                    <span class="tech-tag">ARIMA</span>
+                    <span class="tech-tag">SARIMA</span>
+                </div>
+            </div>
+            <div class="project-item">
+                <h3>Tesla Stock Dashboard (Power BI)</h3>
+                <p>Interactive dashboard visualizing Tesla stock trends with dynamic charts and KPIs.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">Power BI</span>
+                </div>
+            </div>
+            <div class="project-item">
+                <h3>ElectroMart</h3>
+                <p>Full-stack e-commerce site for electronics and embedded systems using HTML, CSS, JavaScript, and backend tech.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">HTML</span>
+                    <span class="tech-tag">CSS</span>
+                    <span class="tech-tag">JavaScript</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="leadership">
+            <h2>Leadership & Extracurricular Activities</h2>
+            <div class="leadership-item">
+                <h3>Secretary, IEI SAKEC Student Chapter</h3>
+                <p>Organized technical events and workshops.</p>
+            </div>
+            <div class="leadership-item">
+                <h3>Cricket Head, SAKEC Official Cricket Team</h3>
+                <p>Led team activities, fostering spirit and performance.</p>
+            </div>
+        </section>
+
+        <section id="certifications">
+            <h2>Certifications</h2>
+            <div class="cert-item">
+                <h3>Big Data Analytics - NPTEL</h3>
+                <p><strong>Elite+Silver Certificate</strong> | November 2025</p>
+            </div>
+            <div class="cert-item">
+                <h3>1st Place, Cricket Event</h3>
+                <p><strong>Biozest, D.Y. Patil College</strong> | March 2024</p>
+            </div>
+            <div class="cert-item">
+                <h3>Data Analytics - ICT Academy</h3>
+                <p><strong>Employability Course</strong> | July 2025</p>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <div style="margin-top: 1.5rem;">
+                <p><strong>Email:</strong> <a href="mailto:kamathvignesh01@gmail.com" style="color: #2a5298;">kamathvignesh01@gmail.com</a></p>
+                <p><strong>Phone:</strong> <a href="tel:+919321741095" style="color: #2a5298;">+91 93217 41095</a></p>
+                <p><strong>Location:</strong> Mumbai, Maharashtra, India</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Vignesh Kamath. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Electronics & Computer Science Engineering | Data Science Minor</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const section = document.querySelector(this.getAttribute('href'));
+                section.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
